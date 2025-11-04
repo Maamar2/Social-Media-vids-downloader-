@@ -1,0 +1,326 @@
+/* Modern Dark Theme for Social Downloader (PySide6)
+   Palette:
+   - Background: #0f1115
+   - Surface:    #171a21
+   - Surface+1:  #1f2430
+   - Stroke:     #2a3142
+   - Text:       #dfe7ef
+   - Muted:      #9aa3ad
+   - Accent:     #7c5cff
+   - Accent-2:   #5e46f0
+   - Success:    #22c55e
+   - Warning:    #f59e0b
+   - Danger:     #ef4444
+*/
+
+* {
+  outline: none;
+}
+
+QMainWindow, QWidget {
+  background: #0f1115;
+  color: #dfe7ef;
+  font-family: "Segoe UI", "Inter", "Roboto", "SF Pro Text", Arial, sans-serif;
+  font-size: 12.5pt;
+}
+
+QMenuBar {
+  background: #0f1115;
+  color: #dfe7ef;
+}
+QMenuBar::item {
+  background: transparent;
+  padding: 6px 10px;
+}
+QMenuBar::item:selected {
+  background: #1f2430;
+  border-radius: 6px;
+}
+
+QMenu {
+  background: #171a21;
+  color: #dfe7ef;
+  border: 1px solid #2a3142;
+  border-radius: 8px;
+  padding: 6px;
+}
+QMenu::item {
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+QMenu::item:selected {
+  background: #1f2430;
+}
+
+QLabel {
+  color: #dfe7ef;
+}
+QLabel#ItemTitle {
+  font-size: 13.5pt;
+  font-weight: 600;
+  color: #ffffff;
+}
+QLabel#ItemUrl {
+  color: #9aa3ad;
+  font-size: 11pt;
+}
+QLabel#ItemStatus {
+  color: #c7d2fe;
+  font-size: 11pt;
+}
+
+/* FFmpeg badge with dynamic property 'status' = ok|warn */
+QLabel#FfmpegBadge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11pt;
+  border: 1px solid #2a3142;
+  background: #171a21;
+  color: #9aa3ad;
+}
+QLabel#FfmpegBadge[status="ok"] {
+  background: rgba(34, 197, 94, 0.10);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #22c55e;
+}
+QLabel#FfmpegBadge[status="warn"] {
+  background: rgba(245, 158, 11, 0.10);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #f59e0b;
+}
+
+/* Inputs */
+QLineEdit {
+  background: #171a21;
+  border: 1px solid #2a3142;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #e6edf7;
+  selection-background-color: #7c5cff;
+  selection-color: #ffffff;
+}
+QLineEdit:focus {
+  border: 1px solid #7c5cff;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25);
+}
+
+/* ComboBoxes */
+QComboBox {
+  background: #171a21;
+  border: 1px solid #2a3142;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #dfe7ef;
+}
+QComboBox:hover {
+  border-color: #3a4460;
+}
+QComboBox:focus {
+  border-color: #7c5cff;
+}
+QComboBox QAbstractItemView {
+  background: #171a21;
+  color: #dfe7ef;
+  selection-background-color: #1f2430;
+  border: 1px solid #2a3142;
+  padding: 6px;
+  outline: none;
+}
+
+/* Checkboxes */
+QCheckBox {
+  color: #dfe7ef;
+}
+QCheckBox::indicator {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  border: 1px solid #2a3142;
+  background: #171a21;
+}
+QCheckBox::indicator:checked {
+  background: #7c5cff;
+  border: 1px solid #7c5cff;
+}
+
+/* Buttons */
+QPushButton, QToolButton {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                              stop:0 #7c5cff, stop:1 #5e46f0);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+QPushButton:hover, QToolButton:hover {
+  filter: brightness(1.05);
+}
+QPushButton:pressed, QToolButton:pressed {
+  filter: brightness(0.95);
+}
+QPushButton:disabled, QToolButton:disabled {
+  background: #232838;
+  color: #9aa3ad;
+}
+
+/* Per-item action buttons: make roles visually distinct */
+QToolButton#StartButton, QPushButton#StartButton {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                              stop:0 #22c55e, stop:1 #16a34a);
+  color: #ffffff;
+}
+QToolButton#PauseButton, QPushButton#PauseButton {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                              stop:0 #f59e0b, stop:1 #d97706);
+  color: #0f1115;
+}
+QToolButton#ResumeButton, QPushButton#ResumeButton {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                              stop:0 #60a5fa, stop:1 #3b82f6);
+  color: #0f1115;
+}
+QToolButton#CancelButton, QPushButton#CancelButton {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                              stop:0 #ef4444, stop:1 #dc2626);
+  color: #ffffff;
+}
+QToolButton#OpenButton, QPushButton#OpenButton {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                              stop:0 #22c55e, stop:1 #16a34a);
+  color: #ffffff;
+}
+QToolButton#OpenFolderButton, QPushButton#OpenFolderButton {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                              stop:0 #7c5cff, stop:1 #5e46f0);
+  color: #ffffff;
+}
+QToolButton#CopyUrlButton, QPushButton#CopyUrlButton {
+  background: transparent;
+  border: 1px solid #2a3142;
+  color: #dfe7ef;
+}
+QToolButton#CopyUrlButton:hover, QPushButton#CopyUrlButton:hover {
+  border-color: #7c5cff;
+  color: #ffffff;
+}
+QToolButton#RemoveButton, QPushButton#RemoveButton {
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                              stop:0 #ef4444, stop:1 #dc2626);
+  color: #ffffff;
+}
+
+/* Status badge colors by state property */
+QLabel#ItemStatus[state="running"] { color: #22c55e; }
+QLabel#ItemStatus[state="paused"]  { color: #f59e0b; }
+QLabel#ItemStatus[state="done"]    { color: #22c55e; }
+QLabel#ItemStatus[state="error"]   { color: #ef4444; }
+QLabel#ItemStatus[state="cancelled"] { color: #9aa3ad; }
+
+/* Secondary ghost buttons (by objectName if desired)
+   Example: setObjectName("GhostButton") in code
+*/
+QPushButton#GhostButton, QToolButton#GhostButton {
+  background: transparent;
+  border: 1px solid #2a3142;
+  color: #dfe7ef;
+}
+QPushButton#GhostButton:hover, QToolButton#GhostButton:hover {
+  border-color: #7c5cff;
+  color: #ffffff;
+}
+
+/* ProgressBar */
+QProgressBar {
+  background: #171a21;
+  border: 1px solid #2a3142;
+  border-radius: 8px;
+  text-align: center;
+  color: #e6edf7;
+  height: 16px;
+}
+QProgressBar::chunk {
+  border-radius: 8px;
+  background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                              stop:0 #7c5cff, stop:1 #5e46f0);
+}
+
+/* Scroll area and container */
+QScrollArea {
+  border: none;
+  background: transparent;
+}
+QScrollArea> QWidget > QWidget {
+  background: transparent;
+}
+QFrame#DownloadItem {
+  background: #171a21;
+  border: 1px solid #2a3142;
+  border-radius: 14px;
+  padding: 10px;
+}
+QFrame#DownloadItem:hover {
+  border-color: #3a4460;
+}
+
+/* TextAreas (Logs) */
+QPlainTextEdit {
+  background: #0f1115;
+  border: 1px solid #2a3142;
+  border-radius: 12px;
+  color: #dfe7ef;
+  selection-background-color: #7c5cff;
+  selection-color: #ffffff;
+  padding: 10px;
+}
+
+/* Labels small/muted helper style (set via objectName if needed) */
+QLabel#Muted {
+  color: #9aa3ad;
+}
+
+/* Tooltips */
+QToolTip {
+  background: #171a21;
+  color: #dfe7ef;
+  border: 1px solid #2a3142;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+/* Group small spacers or separators */
+QFrame[frameShape="4"] { /* QFrame::HLine */
+  color: #2a3142;
+  background: #2a3142;
+  height: 1px;
+}
+
+/* Focus ring mimic for focusable widgets */
+QLineEdit:focus, QComboBox:focus, QPushButton:focus, QToolButton:focus, QPlainTextEdit:focus {
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.20);
+}
+
+/* Header labels in rows */
+QLabel[role="header"] {
+  font-size: 12.5pt;
+  color: #9aa3ad;
+  padding-right: 8px;
+}
+
+/* Make buttons in rows consistent spacing */
+QHBoxLayout > QPushButton, QHBoxLayout > QToolButton {
+  margin-left: 6px;
+  margin-right: 0px;
+}
+
+/* Larger window default */
+QMainWindow {
+  border: none;
+}
+
+/* Hyperlinks */
+QLabel {
+  link-color: #7c5cff;
+}
+QLabel:link, QLabel[openExternalLinks="true"] {
+  color: #7c5cff;
+}

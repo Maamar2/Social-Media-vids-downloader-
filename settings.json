@@ -1,0 +1,8 @@
+{
+  "dest_dir": "C:\\Users\\20010\\Downloads\\SocialDownloader",
+  "mode": "audio",
+  "video_quality": "best",
+  "audio_format": "mp3",
+  "audio_bitrate_kbps": 192,
+  "embed_thumbnail": true
+}

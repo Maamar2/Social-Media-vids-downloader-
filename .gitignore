@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.dll
+*.egg-info/
+.eggs/
+*.dist-info/
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.spec
+
+# OS/File
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# App runtime
+settings.json
+
+# Caches
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+# Node leftovers (if any)
+node_modules/
